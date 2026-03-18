@@ -1,0 +1,48 @@
+<div class="container">
+  <div class="page-header">
+    <h1>🎓 Students</h1>
+    <a routerLink="/add-student" class="btn btn-primary">+ Add Student</a>
+  </div>
+
+  @if (successMessage()) {
+    <div class="alert alert-success">{{ successMessage() }}</div>
+  }
+
+  @if (errorMessage()) {
+    <div class="alert alert-error">{{ errorMessage() }}</div>
+  }
+
+  @if (loading()) {
+    <div class="loading">Loading students...</div>
+  } @else if (students().length === 0) {
+    <div class="empty-state">
+      <p>No students found. <a routerLink="/add-student">Add your first student!</a></p>
+    </div>
+  } @else {
+    <div class="table-wrapper">
+      <table class="students-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Roll No</th>
+            <th>Branch</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (student of students(); track student.id) {
+            <tr>
+              <td class="name-cell">{{ student.name }}</td>
+              <td><span class="badge">{{ student.roll }}</span></td>
+              <td>{{ student.branch }}</td>
+              <td class="actions">
+                <button class="btn btn-edit" (click)="editStudent(student.id!)">Edit</button>
+                <button class="btn btn-delete" (click)="deleteStudent(student.id!)">Delete</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

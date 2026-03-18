@@ -1,0 +1,5 @@
+.idea/
+Student-Frontend/node_modules/
+Student-Frontend/dist/
+Student-Frontend/.angular/
+Student-Backend/target/
